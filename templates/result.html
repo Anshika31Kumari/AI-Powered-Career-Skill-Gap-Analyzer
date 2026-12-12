@@ -1,61 +1,378 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Resume Analysis Report</title>
+    <title>Analysis Report | SkillNova</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Result Dashboard */
+
+        .result-navbar {
+            padding: 22px 8%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-navbar a {
+            color: var(--light-purple);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .dashboard {
+            width: 90%;
+            max-width: 1150px;
+            margin: 65px auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 38px;
+            margin: 15px 0;
+        }
+
+        .dashboard-header p {
+            color: var(--text-muted);
+        }
+
+        .percentage-card {
+            max-width: 450px;
+            margin: auto;
+            padding: 40px;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(147, 51, 234, 0.12);
+        }
+
+        .percentage-card h2 {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .percentage-card h3 {
+            font-size: 65px;
+            color: var(--light-purple);
+            line-height: 1.2;
+        }
+
+        .score-label {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 40px;
+        }
+
+        .report-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--light-purple);
+        }
+
+        .report-card h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .report-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+
+        .report-card.found {
+            border-top: 3px solid #4ade80;
+        }
+
+        .report-card.matched {
+            border-top: 3px solid #60a5fa;
+        }
+
+        .report-card.missing {
+            border-top: 3px solid #fbbf24;
+        }
+
+        .recommendation-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 35px;
+            margin-top: 30px;
+        }
+
+        .recommendation-card h2 {
+            color: var(--light-purple);
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .recommendation-item {
+            background: #211832;
+            border-left: 3px solid var(--purple);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .recommendation-item p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .recommendation-item b {
+            color: white;
+        }
+
+        .success-message {
+            color: #4ade80 !important;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 40px auto;
+            padding: 15px 28px;
+            background: linear-gradient(135deg, #9333ea, #6d28d9);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(147, 51, 234, 0.35);
+        }
+
+        @media (max-width: 750px) {
+
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header h1 {
+                font-size: 29px;
+            }
+
+            .percentage-card h3 {
+                font-size: 50px;
+            }
+
+            .recommendation-card {
+                padding: 22px;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
 
+    <!-- Navigation -->
+    <nav class="result-navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            SkillNova
+        </div>
+
+        <a href="/">← Back to Home</a>
+
+    </nav>
+
+
+    <!-- Dashboard -->
     <div class="dashboard">
 
-        <h1>Resume Analysis Report</h1>
-        <p class="subtitle">Your Career & Skill Gap Analysis</p>
+        <div class="dashboard-header">
 
-        <div class="percentage-card">
-            <h2>Resume Match Score</h2>
-            <h3>{{ match_percentage }}%</h3>
-        </div>
+            <span class="section-tag">AI ANALYSIS COMPLETE</span>
 
-        <div class="report-grid">
+            <h1>Your Career Analysis Report</h1>
 
-            <div class="report-card">
-                <h2>Skills Found</h2>
-                <p>{{ resume_skills | join(', ') }}</p>
-            </div>
+            <p>
+                Here are your resume insights and skill gap results.
+            </p>
 
-            <div class="report-card">
-                <h2>Matched Skills</h2>
-                <p>{{ matched_skills | join(', ') }}</p>
-            </div>
-
-            <div class="report-card">
-                <h2>Missing Skills</h2>
-                <p>{{ missing_skills | join(', ') }}</p>
-            </div>
+            <p>
+                Selected Job Role:
+                <strong>{{ selected_role.replace('_', ' ') | title }}</strong>
+            </p>
 
         </div>
 
-        <div class="recommendation-card">
-            <h2>Learning Recommendations</h2>
 
-            {% if learning_recommendations %}
-                {% for skill, suggestion in learning_recommendations.items() %}
-                    <p><b>{{ skill }}:</b> {{ suggestion }}</p>
-                {% endfor %}
-            {% else %}
-                <p>Congratulations! No skill gaps found.</p>
-            {% endif %}
-        </div>
+        {% if analysis_valid %}
 
-        <a href="/" class="back-button">Analyze Another Resume</a>
+            <!-- Match Percentage -->
+            <div class="percentage-card">
+
+                <h2>Resume Match Score</h2>
+
+                <h3>{{ match_percentage }}%</h3>
+
+                <p class="score-label">
+                    Your resume's skill match with the selected job role.
+                </p>
+
+            </div>
+
+
+            <!-- Skills Report -->
+            <div class="report-grid">
+
+                <div class="report-card found">
+
+                    <h2>📄 Skills Found</h2>
+
+                    <p>
+                        {{ resume_skills | join(', ') if resume_skills else 'No skills detected.' }}
+                    </p>
+
+                </div>
+
+
+                <div class="report-card matched">
+
+                    <h2>✓ Matched Skills</h2>
+
+                    <p>
+                        {{ matched_skills | join(', ') if matched_skills else 'No matched skills found.' }}
+                    </p>
+
+                </div>
+
+
+                <div class="report-card missing">
+
+                    <h2>⚡ Missing Skills</h2>
+
+                    <p>
+                        {{ missing_skills | join(', ') if missing_skills else 'No missing skills found.' }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Learning Recommendations -->
+            <div class="recommendation-card">
+
+                <h2>🚀 Personalized Learning Recommendations</h2>
+
+                {% if match_percentage == 100 and not missing_skills %}
+
+                    <p class="success-message">
+                        Congratulations! Your resume matches all the required skills for this job role.
+                    </p>
+
+                {% elif learning_recommendations %}
+
+                    {% for skill, suggestion in learning_recommendations.items() %}
+
+                        <div class="recommendation-item">
+
+                            <p>
+                                <b>{{ skill | title }}</b>
+                            </p>
+
+                            <p>{{ suggestion }}</p>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% elif missing_skills %}
+
+                    <p>
+                        Your resume has skill gaps. Review the missing skills
+                        and improve your knowledge.
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        No additional learning recommendations are available.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <!-- Invalid Analysis Message -->
+            <div class="recommendation-card">
+
+                <h2>Analysis Unavailable</h2>
+
+                <p>
+                    We could not complete the analysis because the selected
+                    job role does not have valid skill requirements.
+                    Please select a valid job role and try again.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Back Button -->
+        <a href="/" class="back-button">
+            ← Analyze Another Resume
+        </a>
 
     </div>
 
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            SkillNova
+        </div>
+
+        <p>Empowering your career with AI-powered skill insights.</p>
+
+        <small>© 2026 SkillNova. All rights reserved.</small>
+
+    </footer>
+
 </body>
+
 </html>

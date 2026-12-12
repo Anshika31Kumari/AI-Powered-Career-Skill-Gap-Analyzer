@@ -4,6 +4,7 @@ import os
 from werkzeug.utils import secure_filename
 from resume_parser import analyze_resume
 from recommendations import generate_recommendations
+from job_description import ROLE_SKILLS
 
 app = Flask(__name__)
 
@@ -35,12 +36,12 @@ def analyze():
     if not filename:
         return "Invalid file name!"
 
-    # Receive Job Description from user
-    job_description_text = request.form.get("job_description", "").strip()
+    # Receive selected Job Role
+    job_role = request.form.get("job_role", "").strip()
 
-    # Check if Job Description is provided
-    if not job_description_text:
-        return "Please enter a Job Description!"
+    # Check whether Job Role is valid
+    if job_role not in ROLE_SKILLS:
+        return "Please select a valid Job Role!"
 
     # Create uploads folder if it does not exist
     os.makedirs("uploads", exist_ok=True)
@@ -51,8 +52,8 @@ def analyze():
     # Save uploaded PDF
     uploaded_file.save(file_path)
 
-    # Analyze uploaded resume using custom Job Description
-    results = analyze_resume(file_path, job_description_text)
+    # Analyze uploaded resume using selected Job Role
+    results = analyze_resume(file_path, job_role)
 
     # Generate learning recommendations
     learning_recommendations = generate_recommendations(
@@ -63,9 +64,12 @@ def analyze():
     return render_template(
         "result.html",
         resume_skills=results["resume_skills"],
+        required_skills=results["required_skills"],
         matched_skills=results["matched_skills"],
         missing_skills=results["missing_skills"],
         match_percentage=results["match_percentage"],
+        analysis_valid=results["analysis_valid"],
+        selected_role=job_role,
         learning_recommendations=learning_recommendations
     )
 
