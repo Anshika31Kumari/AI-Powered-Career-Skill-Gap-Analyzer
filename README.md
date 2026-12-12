@@ -1,76 +1,103 @@
-# AI-Powered Career & Skill Gap Analyzer
+# ✦ SkillNova – AI-Powered Career & Skill Gap Analyzer
 
-## Project Overview
+SkillNova is a Python-based web application that helps users analyze their resumes and identify skill gaps based on their selected career roles.
 
-The AI-Powered Career & Skill Gap Analyzer is a Python-based web application that helps users identify their skills and understand the skill gaps between their resume and a particular job description.
+Users can upload their resumes in PDF format and select a target job role. The system extracts skills from the resume, compares them with predefined skill requirements for the selected role, calculates a match percentage, and provides learning recommendations for missing skills.
 
-Users can upload their resume in PDF format and enter a custom Job Description. The system extracts skills, identifies matched and missing skills, calculates a match percentage, and provides learning recommendations.
+## 🚀 Features
 
-The application currently uses keyword-based skill extraction and matching with Regular Expressions (Regex).
+- **Resume Upload:** Upload resumes in PDF format.
+- **Resume Parsing:** Extract text from uploaded resumes.
+- **Skill Extraction:** Identify technical and professional skills from resume content.
+- **Job Role Selection:** Choose from five predefined career roles.
+- **Skill Gap Analysis:** Compare extracted resume skills with the selected role's skill requirements.
+- **Resume Match Score:** Calculate the percentage of matched skills.
+- **Matched Skills:** Display skills that match the selected job role.
+- **Missing Skills:** Identify skills that need improvement.
+- **Learning Recommendations:** Provide suggestions to help users learn missing skills.
+- **User-Friendly Interface:** Simple and interactive web interface.
 
-## Features
+## 💼 Supported Job Roles
 
-- Upload resumes in PDF format.
-- Extract resume text using PyMuPDF.
-- Extract skills using keyword matching.
-- Enter custom Job Descriptions.
-- Identify matched skills.
-- Identify missing skills.
-- Calculate resume match percentage.
-- Generate learning recommendations.
-- Display results on a web dashboard.
+SkillNova currently supports the following job roles:
 
-## Technologies Used
+| Job Role | Example Skills |
+|---|---|
+| Python Developer | Python, Flask, Django, FastAPI, SQL |
+| Java Developer | Java, SQL, MySQL, JavaScript |
+| Data Analyst | Python, SQL, Excel, Pandas, Power BI |
+| Machine Learning Engineer | Python, Machine Learning, TensorFlow, PyTorch |
+| Web Developer | HTML, CSS, JavaScript, React, Node.js |
 
-- Python
-- Flask
-- Pandas
-- PyMuPDF
-- Regular Expressions (Regex)
-- HTML
-- CSS
+*Note: These are predefined baseline skill profiles used by SkillNova. Actual job requirements may vary across companies and job descriptions.*
 
-## Project Structure
+## 🖥️ Application Screenshots
+
+### Homepage – Top Section
+![SkillNova Homepage Top](screenshots/homepage-top.png)
+
+### Homepage – Middle Section
+![SkillNova Homepage Middle](screenshots/homepage-middle.png)
+
+### Homepage – Features Section
+![SkillNova Homepage Features](screenshots/homepage-features.png)
+
+### Homepage – Bottom Section
+![SkillNova Homepage Bottom](screenshots/homepage-bottom.png)
+
+## 🛠️ Technologies Used
+
+- **Programming Language:** Python
+- **Backend Framework:** Flask
+- **Frontend:** HTML, CSS, JavaScript
+- **PDF Processing:** PyMuPDF
+- **Skill Extraction:** Python Regex and text processing
+- **Data Processing:** Pandas
+- **Version Control:** Git and GitHub
+
+## 📂 Project Structure
 
 ```text
-AI-Powered-Career-Skill-Gap-Analyzer/
+Career_Skill_Gap_Analyzer/
+│
+├── dataset/
+│   └── resume_skills.csv
 │
 ├── static/
-│   └── css/
-│       └── style.css
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── script.js
 │
 ├── templates/
 │   ├── index.html
 │   └── result.html
 │
+├── screenshots/
+│   ├── homepage-top.png
+│   ├── homepage-middle.png
+│   ├── homepage-features.png
+│   └── homepage-bottom.png
+│
+├── uploads/
+│
 ├── app.py
-├── data_analysis.py
 ├── job_description.py
 ├── recommendations.py
 ├── resume_parser.py
 ├── skill_extraction.py
+├── data_analysis.py
 ├── skill_gap_analysis.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-**Note:** The dataset CSV files and uploaded resumes are not included in this public repository.
+*Note: The uploads folder is created automatically by the application when required.*
 
-## How It Works
+## ⚙️ Installation and Setup
 
-1. The user uploads a resume in PDF format.
-2. The user enters a Job Description.
-3. PyMuPDF extracts text from the uploaded resume.
-4. The system extracts skills using keyword matching and Regular Expressions.
-5. Required skills are extracted from the Job Description.
-6. Resume skills are compared with required skills.
-7. Matched and missing skills are identified.
-8. A match percentage is calculated.
-9. Learning recommendations are generated for missing skills.
-10. Results are displayed on the dashboard.
-
-## Installation and Setup
+Follow these steps to run SkillNova locally.
 
 ### 1. Clone the Repository
 
@@ -78,7 +105,7 @@ AI-Powered-Career-Skill-Gap-Analyzer/
 git clone https://github.com/Anshika31Kumari/AI-Powered-Career-Skill-Gap-Analyzer.git
 ```
 
-### 2. Open the Project Folder
+### 2. Navigate to the Project Directory
 
 ```bash
 cd AI-Powered-Career-Skill-Gap-Analyzer
@@ -92,10 +119,10 @@ python -m venv venv
 
 ### 4. Activate the Virtual Environment
 
-For Windows PowerShell:
+For Windows:
 
-```powershell
-venv\Scripts\Activate.ps1
+```bash
+venv\Scripts\activate
 ```
 
 ### 5. Install Dependencies
@@ -118,28 +145,37 @@ Visit:
 http://127.0.0.1:5000/
 ```
 
-## Dataset
+## 🔄 How It Works
 
-This project uses the Resume Dataset from Kaggle.
+1. Open the SkillNova web application.
+2. Upload your resume in PDF format.
+3. Select your target job role.
+4. The system extracts text and identifies skills from your resume.
+5. Extracted skills are compared with the predefined skills for the selected role.
+6. The system calculates the resume match percentage.
+7. View matched skills and missing skills.
+8. Get learning recommendations to improve your skill set.
 
-**Dataset Source:** [Kaggle Resume Dataset](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset)
+## 🎯 Project Objective
 
-To run the dataset preprocessing and skill extraction scripts, download the dataset and place `Resume.csv` inside a folder named `dataset` in the project directory.
+The main objective of SkillNova is to help students and job seekers understand how well their current skills align with a selected career role.
 
-The dataset is not included in this GitHub repository.
+It identifies skill gaps and provides learning suggestions, helping users make informed decisions about their career development.
 
-## Future Scope
+## 🔮 Future Enhancements
 
-- Improve skill extraction using Natural Language Processing (NLP).
-- Integrate Machine Learning models for advanced analysis.
-- Expand the skill database.
-- Support additional resume formats.
-- Provide more personalized learning resources.
+- Support for additional job roles.
+- Integration with real-time job descriptions.
+- Advanced NLP-based skill extraction.
+- Improved personalized learning recommendations.
+- Resume improvement suggestions.
 
-## Author
+## 👩‍💻 Author
 
 **Anshika Kumari**
 
-B.Tech – Computer Science and Engineering (AIML)
+- GitHub: [Anshika31Kumari](https://github.com/Anshika31Kumari)
 
-JIS University, Kolkata
+---
+
+⭐ If you find this project useful, consider giving it a star on GitHub!
